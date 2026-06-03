@@ -1,0 +1,175 @@
+:root {
+  --fs-basic: 0.938rem;
+  --fs-mobile-title: 1.5rem;
+  --fs-title: 2rem;
+  --fs-main-title: 2.5rem;
+
+  --fw-light: 200;
+  --fw-regular: 400;
+  --fw-bold: 600;
+  --ff-basic: "Poppins", sans-serif;
+
+  --clr--primary--red: hsl(0, 78%, 62%);
+  --clr--primary--cyan: hsl(180, 62%, 55%);
+  --clr--primary--orange: hsl(34, 97%, 64%);
+  --clr--primary--blue: hsl(212, 86%, 64%);
+
+  --clr--neutral--dark--blue: hsl(234, 12%, 34%);
+  --clr--hls-neutral--dark--blue: 234, 12%, 34%;
+  --clr--neutral--grayish--blue: hsl(229, 6%, 66%);
+  --clr--neutral--light--grayish--blue: hsl(0, 0%, 98%);
+}
+/*
+  1. Use a more-intuitive box-sizing model.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/*
+    2. Remove default margin
+  */
+* {
+  margin: 0;
+}
+/*
+    Typographic tweaks!
+    3. Add accessible line-height
+    4. Improve text rendering
+  */
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+/*
+    5. Improve media defaults
+  */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+/*
+    6. Remove built-in form typography styles
+  */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+/*
+    7. Avoid text overflows
+  */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+/*
+    8. Create a root stacking context
+  */
+#root,
+#__next {
+  isolation: isolate;
+}
+/* making the whole page selected */
+html,
+body {
+  min-height: 100dvh;
+  font-family: var(--ff-basic);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: 10dvw;
+  gap: 3rem;
+  margin-top: 7dvh;
+  margin-bottom: 7dvh;
+}
+
+.section__text {
+  max-width: 30rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.section__text__subtitle {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-light);
+}
+.section__text__title {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-bold);
+}
+.section__text__paragraph {
+  font-size: var(--fs-basic);
+  color: var(--clr--neutral--grayish--blue);
+}
+
+.section__cards {
+  display: grid;
+  gap: 2rem;
+  grid-auto-columns: 1fr;
+}
+@media (min-width: 700px) {
+  .section__cards {
+    grid-template-rows: 1fr;
+    grid-template-columns: repeat(3, minmax(10rem, 1fr));
+    justify-items: center;
+  }
+  .flex-box .section__text__subtitle {
+    font-size: var(--fs-mobile-title);
+  }
+  .section__text__title {
+    font-size: var(--fs-mobile-title);
+  }
+}
+
+.flex-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  min-width: 8rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+
+  align-items: start;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  box-shadow: 0.5rem 1rem 3rem hsl(var(--clr--hls-neutral--dark--blue), 0.2);
+  border-radius: 0.3rem 0.3rem 0.8rem 0.8rem;
+}
+.card__desc {
+  color: var(--clr--neutral--grayish--blue);
+  width: 100%;
+}
+img {
+  align-self: flex-end;
+}
+.card__one {
+  align-self: stretch;
+  border-top: var(--clr--primary--cyan) 4px solid;
+}
+.card__two {
+  border-top: var(--clr--primary--red) 4px solid;
+}
+.card__three {
+  border-top: var(--clr--primary--orange) 4px solid;
+}
+.card__four {
+  border-top: var(--clr--primary--blue) 4px solid;
+}
